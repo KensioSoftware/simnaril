@@ -72,6 +72,7 @@ describe("a simulation composed of every piece", () => {
         status: "open",
       }),
     });
+
     expectTypeOf<(input: Created) => Session>().toEqualTypeOf<
       typeof sessions.create
     >();

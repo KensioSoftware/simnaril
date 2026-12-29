@@ -48,6 +48,7 @@ describe("a simulated resource", () => {
     expectTypeOf(found).toEqualTypeOf<Widget | undefined>();
     expectTypeOf(required).toEqualTypeOf<Widget>();
     expectTypeOf(listed).toEqualTypeOf<Widget[]>();
+
     assertIdentical(found, first);
     assertIdentical(required, second);
     assertObjectEquals(listed, [first, second]);
@@ -115,6 +116,7 @@ describe("a simulated resource", () => {
     // Then seed preserves its exact input and create stores the entity made by
     // the resource's creation behaviour.
     expectTypeOf(created).toEqualTypeOf<Widget>();
+
     assertIdentical(seedResult, seeded);
     assertIdentical(widgets.get(seeded.id), seeded);
     assertObjectEquals(created, {
