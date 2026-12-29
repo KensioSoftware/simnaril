@@ -28,6 +28,9 @@ async function handleInterceptedRequest(
 function startInterceptor(): HttpRequestInterceptor {
   const interceptor = new HttpRequestInterceptor();
 
+  // The listener type returns void, but the interceptor awaits the promise
+  // before it settles the request.
+  // oxlint-disable-next-line typescript/no-misused-promises -- see above
   interceptor.on("request", async ({ request, controller }) => {
     const response = await handleInterceptedRequest(request);
 

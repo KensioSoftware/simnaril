@@ -140,6 +140,7 @@ describe("a simulated API", () => {
     expectTypeOf(listResult).toEqualTypeOf<Widget[]>();
     expectTypeOf(updateResult).toEqualTypeOf<Widget>();
     expectTypeOf(deleteResult).toEqualTypeOf<Widget>();
+
     assertIdentical(seedResult, seeded);
     assertIdentical(getResult, seeded);
     assertIdentical(findResult, createResult);

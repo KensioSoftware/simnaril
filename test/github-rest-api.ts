@@ -86,7 +86,7 @@ export const createGitHubRestApi = (): SimGitHub => {
     issues,
     rateLimits,
     repositories,
-    [Symbol.dispose]() {
+    [Symbol.dispose](): void {
       environment.dispose();
     },
   };
